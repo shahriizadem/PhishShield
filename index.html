@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PhishShield</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f8fc;
+      color: #333;
+      text-align: center;
+      padding: 40px;
+    }
+
+    #language-select {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 14px;
+    }
+
+    #welcome-screen {
+      max-width: 600px;
+      margin: 100px auto 40px;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    #start-btn, button {
+      padding: 12px 20px;
+      font-size: 16px;
+      background-color: #2980b9;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    #start-btn:hover, button:hover {
+      background-color: #1c5980;
+    }
+
+    form {
+      display: none;
+      margin-top: 20px;
+    }
+
+    input[type="text"] {
+      padding: 12px;
+      width: 300px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(to right, #eef2f3, #cfd9df);
+  color: #333;
+  text-align: center;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+#welcome-screen {
+  max-width: 600px;
+  margin: 100px auto 40px;
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s ease;
+}
+
+#welcome-screen h1 {
+  font-size: 36px;
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+#welcome-screen p {
+  font-size: 16px;
+  margin-bottom: 12px;
+  color: #444;
+}
+
+#start-btn, #scanBtn {
+  padding: 12px 25px;
+  font-size: 17px;
+  background-color: #2d9cdb;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+#start-btn:hover, #scanBtn:hover {
+  background-color: #1c7bbf;
+}
+
+#language-select {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 14px;
+  background: white;
+  padding: 6px 10px;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+form {
+  margin-top: 30px;
+  display: none;
+}
+
+input[type="text"] {
+  padding: 12px;
+  width: 80%;
+  max-width: 400px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 16px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  margin-bottom: 20px;
+}
+
+#result {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+.lock-icon {
+  width: 100px;
+  height: auto;
+  margin-bottom: 20px;
+  opacity: 0.9;
+}
+.lock-icon {
+  animation: spin 6s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0); }
+  100% { transform: rotate(360deg); }
+}
+#language-select {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: white;
+  padding: 8px 12px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 100;
+}
+
+#language-select select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background-color: #f9f9f9;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#language-select select:hover {
+  background-color: #e6f0ff;
+  border-color: #2d9cdb;
+}
+
+.spinner {
+  margin: 0 auto 10px;
+  width: 40px;
+  height: 40px;
+  border: 4px solid #cce4f7;
+  border-top: 4px solid #2980b9;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0); }
+  100% { transform: rotate(360deg); }
+}
+/* === RESPONSIVE DIZAYN === */
+
+@media screen and (max-width: 768px) {
+  body {
+    padding: 20px;
+  }
+
+  #welcome-screen {
+    margin: 60px auto;
+    padding: 25px;
+  }
+
+  #welcome-screen h1 {
+    font-size: 28px;
+  }
+
+  #welcome-screen p {
+    font-size: 14px;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    font-size: 15px;
+  }
+
+  #scanBtn, #start-btn {
+    width: 100%;
+    font-size: 16px;
+    padding: 10px;
+  }
+
+  #language-select {
+    top: 10px;
+    right: 10px;
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+
+  .lock-icon {
+    width: 80px;
+  }
+}
+input[type="text"] {
+  width: 80%;
+  max-width: 400px;
+}
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: linear-gradient(to bottom right, #eef2f3, #dbeafe);
+  color: #2c3e50;
+}
+h1 {
+  font-size: 36px;
+  margin-bottom: 15px;
+  color: #1e3a8a;
+}
+
+p {
+  font-size: 16px;
+  color: #374151;
+  line-height: 1.6;
+}
+button {
+  padding: 12px 24px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+button:hover {
+  background-color: #1d4ed8;
+  transform: scale(1.03);
+}
+input[type="text"] {
+  padding: 12px;
+  width: 80%;
+  max-width: 400px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 16px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+#result {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 10px;
+  border-radius: 10px;
+  display: inline-block;
+}
+.result-safe { background: #d1fae5; color: #065f46; }
+.result-warning { background: #fef3c7; color: #92400e; }
+.result-danger { background: #fee2e2; color: #991b1b; }
+
+#welcome-screen {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media screen and (max-width: 600px) {
+  h1 {
+    font-size: 28px;
+  }
+
+  input[type="text"], button {
+    width: 100%;
+    font-size: 15px;
+  }
+
+  #welcome-screen {
+    padding: 20px;
+    margin-top: 60px;
+  }
+}
+
+body {
+  background: linear-gradient(to bottom right, #eef2f3, #dbeafe); /* pastel ko‘k */
+}
+body {
+  background: linear-gradient(to bottom right, #0f172a, #1e293b);
+  color: #f8fafc;
+}
+#welcome-screen {
+  background-color: #1e293b;  /* to‘q ko‘k (tungi) */
+  color: #f8fafc;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+}
+
+button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 16px;
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.5);
+  transition: 0.3s;
+}
+button:hover {
+  background-color: #1d4ed8;
+  transform: scale(1.05);
+}
+.lock-icon {
+  stroke: #38bdf8;  /* och ko‘k */
+  opacity: 0.9;
+}
+
+#welcome-screen {
+  background: linear-gradient(to bottom, #1e293b, #334155);
+  color: #f8fafc;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.6), inset 0 0 8px rgba(255,255,255,0.02);
+}
+
+button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(37,99,235,0.4);
+  transition: transform 0.2s ease;
+}
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(37,99,235,0.6);
+}
+
+#welcome-screen {
+  background-color: rgba(30, 41, 59, 0.85);
+  backdrop-filter: blur(6px);
+}
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+button {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #cbd5e1;
+  margin-bottom: 10px;
+}
+h1 {
+  font-size: 36px;
+  font-weight: 700;
+  color: #f8fafc; /* Oq rang (tungi fon uchun) */
+  margin-bottom: 15px;
+  text-shadow: 0 0 5px rgba(255,255,255,0.08);
+}
+#welcome-screen h1 {
+  color: #f8fafc; /* Oqroq */
+  font-size: 36px;
+  font-weight: 700;
+}
+
+#welcome-screen h1, #welcome-screen p {
+  text-shadow: 0 0 5px rgba(255,255,255,0.05);
+}
+#welcome-screen h1 {
+  color: #f8fafc;
+  font-size: 36px;
+  opacity: 0.6;
+  text-shadow: 0 0 6px rgba(255,255,255,0.05);
+}
+#welcome-screen h1 {
+  color: #f8fafc; /* Oqroq */
+  font-size: 36px;
+  font-weight: 700;
+}
+
+#welcome-screen p {
+  color: #cbd5e1; /* Och kulrang */
+  font-size: 16px;
+}
+#welcome-screen {
+  background-color: rgba(30, 41, 59, 0.9); /* To‘q fon, 90% tiniqlik */
+  backdrop-filter: blur(6px);              /* Orqa fonni xiralashtiradi */
+  border-radius: 16px;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+}
+/* Asosiy input dizayni */
+input[type="text"] {
+  background-color: #0f172a !important;      /* qoramsi fon */
+  color: #f8fafc !important;                 /* matn oq */
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 16px;
+  width: 80%;
+  max-width: 400px;
+  box-shadow: inset 0 0 5px rgba(255,255,255,0.05);
+  transition: 0.3s;
+}
+
+/* Fokus bo‘lganda ham qoramsi qoladi */
+input[type="text"]:focus,
+input[type="text"]:active {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: #3b82f6;
+  outline: none;
+}
+
+/* Chrome autofill’ni to‘liq to‘xtatish (bunda oq fon chiqadi odatda) */
+input:-webkit-autofill {
+  background-color: #0f172a !important;
+  -webkit-box-shadow: 0 0 0px 1000px #0f172a inset !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  border: 1px solid #334155;
+}
+
+/* Placeholder (kiriting yozuvi) rangini ham mos qilish */
+input::placeholder {
+  color: #94a3b8;
+  opacity: 0.7;
+}
+#language-select {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background-color: #1e293b;
+  color: #f1f5f9;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+  z-index: 100;
+  border: 1px solid #334155;
+}
+
+/* Select ichidagi oynacha */
+#language-select select {
+  background-color: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Hover va fokus holat */
+#language-select select:hover,
+#language-select select:focus {
+  background-color: #1e40af;
+  color: #ffffff;
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 8px rgba(59,130,246,0.5);
+}
+
+
+  </style>
+</head>
+<body>
+  
+  <div id="welcome-screen">
+    <img src="https://cdn-icons-png.flaticon.com/512/3064/3064197.png" alt="lock icon" class="lock-icon">
+    <h1 id="title">PhishShield</h1>
+    <p id="desc">PhishShield — bu phishing (soxta) havolalarni aniqlovchi veb-ilova.</p>
+    <p id="instruction">Havolani kiritib, tekshirish orqali xavfsizligingizni oshiring.</p>
+    <button id="start-btn">Boshlash</button>
+  </div>
+  
+  <div id="language-select">
+    <label for="lang">🌍 Til / Language:</label>
+    <select id="lang">
+      <option value="uz" selected>O‘zbekcha</option>  <!-- endi bu tanlangan -->
+    <option value="en">English</option>
+  
+  
+    </select>
+  </div>
+ 
+    
+
+
+
+  <form id="phishForm">
+    <input type="text" id="urlInput" placeholder="Enter a URL" required>
+    <button type="submit" id="scanBtn">Scan</button>
+  </form>
+
+  <div id="result"></div>
+
+  
+  <script>
+    function calculateRiskScore(url) {
+      let score = 0;
+      const riskyWords = ["login", "verify", "secure", "update", "account"];
+      const fakeBrands = ["g00gle", "micr0soft", "paypa1"];
+  
+      try {
+        const parsed = new URL(url);
+        const hostname = parsed.hostname.toLowerCase();
+        const full = url.toLowerCase();
+  
+        if (!url.startsWith("https://")) score += 10;
+        if (url.length > 75) score += 10;
+        if (url.includes("@")) score += 15;
+        if (/\d+\.\d+\.\d+\.\d+/.test(hostname)) score += 25;
+        fakeBrands.forEach(b => { if (hostname.includes(b)) score += 30; });
+        riskyWords.forEach(w => { if (full.includes(w)) score += 20; });
+      } catch (e) {
+        score = 0;
+      }
+  
+      if (score > 100) score = 100;
+      return score;
+    }
+  </script>
+  <script>
+    
+    const translations = {
+      uz: {
+        title: "PhishShield",
+        desc: "PhishShield — bu phishing (soxta) havolalarni aniqlovchi veb-ilova.",
+        instruction: "Havolani kiritib, tekshirish orqali xavfsizligingizni oshiring.",
+        start: "Boshlash",
+        scan: "Tekshirish",
+        placeholder: "Havola manzilini kiriting",
+        safe: "✅ Bu havola ishonchli va xavfsiz ko‘rinmoqda.",
+        error: "⚠️ Noto‘g‘ri URL."
+      },
+      en: {
+        title: "PhishShield",
+        desc: "PhishShield is a web tool that detects phishing (fake) links.",
+        instruction: "Paste a URL and scan it to ensure your safety.",
+        start: "Start",
+        scan: "Scan",
+        placeholder: "Enter a URL",
+        safe: "✅ This link appears to be safe and trustworthy.",
+        error: "⚠️ Invalid URL format."
+      }
+    };
+
+    let currentLang = "en";
+
+    document.getElementById("lang").addEventListener("change", function () {
+      currentLang = this.value;
+      const t = translations[currentLang];
+
+      document.getElementById("title").textContent = t.title;
+      document.getElementById("desc").textContent = t.desc;
+      document.getElementById("instruction").textContent = t.instruction;
+      document.getElementById("start-btn").textContent = t.start;
+      document.getElementById("urlInput").placeholder = t.placeholder;
+      document.getElementById("scanBtn").textContent = t.scan;
+    });
+
+    document.getElementById("start-btn").addEventListener("click", function () {
+      document.getElementById("welcome-screen").style.display = "none";
+      document.getElementById("phishForm").style.display = "block";
+    });
+
+    document.getElementById("phishForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const input = document.getElementById("urlInput");
+      const url = input.value;
+      const resultBox = document.getElementById("result");
+
+      try {
+        const parsed = new URL(url);
+        const hostname = parsed.hostname;
+        // Oddiy phishing tekshiruvi (faqat misol uchun)
+        if (hostname.includes("g00gle") || hostname.includes("micr0soft")) {
+          resultBox.textContent = "❌ Soxta domen aniqlandi!";
+          resultBox.style.color = "red";
+        } else {
+          resultBox.textContent = translations[currentLang].safe;
+          resultBox.style.color = "green";
+        }
+
+      } catch (error) {
+        resultBox.textContent = translations[currentLang].error;
+        resultBox.style.color = "orange";
+      }
+      
+
+      // 4 sekunda tozalash
+      setTimeout(() => {
+        resultBox.textContent = "";
+        input.value = "";
+      }, 4000);
+      
+    });
+    
+    
+  </script>
+
+</body>
+</html>
